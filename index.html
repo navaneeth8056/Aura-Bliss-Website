@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aura Bliss — A Garden Resort in Auroville, Pondicherry</title>
+<meta name="description" content="Aura Bliss is a serene garden resort on Auroville Road, Pondicherry — with a sunlit outdoor pool, lush lawns, a tranquil zen garden, and air-conditioned suites moments from Auroville and the Bay of Bengal." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ========================================================================
+   AURA BLISS — luxury single-page resort site
+   Palette: deep botanical teal, warm ivory, brass gold
+   ======================================================================== */
+
+:root {
+  --ink:      #0e2620;     /* deep teal-green */
+  --ink-2:    #153a31;     /* mid teal */
+  --ivory:    #f5f0e6;     /* warm cream */
+  --ivory-2:  #ece3d2;     /* tinted cream */
+  --gold:     #bf9a55;     /* brass gold */
+  --gold-2:   #ddc187;     /* light gold */
+  --aqua:     #2f7d72;     /* pool teal accent */
+  --line:     rgba(191, 154, 85, 0.35);
+  --shadow:   0 25px 60px -20px rgba(14, 38, 32, 0.40);
+  --shadow-sm:0 8px 24px -10px rgba(14, 38, 32, 0.28);
+  --serif:    'Cormorant Garamond', Georgia, serif;
+  --sans:     'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ease:     cubic-bezier(.2,.7,.2,1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  font-weight: 300;
+  color: var(--ink);
+  background: var(--ivory);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- typography ---------- */
+h1, h2, h3, h4 {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+}
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+}
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 32px; height: 1px;
+  background: var(--gold);
+  vertical-align: middle;
+  margin-right: 14px;
+  transform: translateY(-2px);
+}
+
+/* ---------- nav ---------- */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 22px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all .5s var(--ease);
+  background: transparent;
+}
+.nav.scrolled {
+  background: rgba(245, 240, 230, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 var(--line);
+  padding: 14px 48px;
+}
+.brand {
+  font-family: var(--serif);
+  color: var(--ivory);
+  transition: color .4s var(--ease);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.brand .crest {
+  width: 50px; height: 50px;
+  display: grid; place-items: center;
+  flex-shrink: 0;
+  transition: transform .6s var(--ease);
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,0.35));
+}
+.brand:hover .crest { transform: rotate(-8deg) scale(1.08); }
+.crest svg { width: 100%; height: 100%; }
+.crest .pl { stroke: var(--gold-2); }
+.nav.scrolled .crest .pl { stroke: var(--gold); }
+.brand-text { display: flex; flex-direction: column; line-height: 1; }
+.brand-name {
+  font-size: 20px;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.brand-sub {
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+  margin-top: 5px;
+  font-weight: 500;
+}
+.nav.scrolled .brand { color: var(--ink); }
+.nav.scrolled .brand-sub { color: var(--gold); }
+
+.nav-phone a {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--sans);
+  font-size: 12px !important;
+  letter-spacing: 0.08em !important;
+  text-transform: none !important;
+  color: var(--gold-2) !important;
+  font-weight: 500;
+}
+.nav.scrolled .nav-phone a { color: var(--gold) !important; }
+.nav-phone a::after { display: none !important; }
+.nav-phone a:hover { color: var(--ivory) !important; }
+.nav.scrolled .nav-phone a:hover { color: var(--ink) !important; }
+.menu { display: flex; list-style: none; gap: 38px; align-items: center; }
+.menu a {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  font-weight: 400;
+  transition: color .3s var(--ease);
+  position: relative;
+}
+.nav.scrolled .menu a { color: var(--ink); }
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -6px;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width .35s var(--ease);
+}
+.menu a:hover::after { width: 100%; }
+.menu a.cta { border: 1px solid currentColor; padding: 10px 22px; letter-spacing: 0.2em; }
+.menu a.cta::after { display: none; }
+.menu a.cta:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.menu-toggle {
+  display: none;
+  background: transparent; border: none;
+  color: var(--ivory); font-size: 22px; cursor: pointer;
+}
+.nav.scrolled .menu-toggle { color: var(--ink); }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 680px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ivory);
+}
+.hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(14,38,32,.55) 0%, rgba(14,38,32,.20) 35%, rgba(14,38,32,.78) 100%),
+    url('images/hero-pool.jpg') center/cover no-repeat;
+  z-index: 0;
+  animation: zoomSlow 26s ease-out infinite alternate;
+}
+@keyframes zoomSlow {
+  from { transform: scale(1.05); }
+  to   { transform: scale(1.18); }
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 24px;
+  max-width: 920px;
+}
+.hero .eyebrow { color: var(--gold-2); }
+.hero .eyebrow::before { background: var(--gold-2); }
+.hero h1 {
+  font-size: clamp(46px, 8vw, 112px);
+  line-height: 1.02;
+  font-weight: 300;
+  margin: 20px 0 18px;
+  color: var(--ivory);
+  letter-spacing: -0.005em;
+}
+.hero h1 em { font-style: italic; color: var(--gold-2); font-weight: 300; }
+.hero p.lead {
+  font-family: var(--serif);
+  font-size: clamp(18px, 1.9vw, 25px);
+  font-style: italic;
+  font-weight: 300;
+  max-width: 600px;
+  margin: 0 auto 38px;
+  color: rgba(245, 240, 230, 0.92);
+  line-height: 1.55;
+}
+.hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 36px;
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--ink);
+  transition: all .35s var(--ease);
+}
+.btn:hover { background: transparent; color: var(--gold-2); transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: var(--ivory); border-color: rgba(245,240,230,0.55); }
+.btn.ghost:hover { border-color: var(--gold-2); color: var(--gold-2); }
+
+.hero-badge {
+  position: absolute;
+  z-index: 2;
+  top: 50%; right: 48px;
+  transform: translateY(-50%);
+  display: flex; flex-direction: column; align-items: center;
+  gap: 6px;
+  color: var(--ivory);
+  writing-mode: vertical-rl;
+  font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
+  opacity: .8;
+}
+.scroll-indicator {
+  position: absolute;
+  bottom: 38px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  color: var(--ivory);
+  font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  opacity: 0.85;
+}
+.scroll-indicator .line {
+  width: 1px; height: 56px;
+  background: linear-gradient(180deg, var(--gold-2), transparent);
+  animation: scrollBounce 2.2s ease-in-out infinite;
+}
+@keyframes scrollBounce {
+  0%, 100% { transform: scaleY(0.4); transform-origin: top; }
+  50%      { transform: scaleY(1); }
+}
+
+/* ---------- section base ---------- */
+section { padding: 130px 48px; position: relative; }
+.container { max-width: 1280px; margin: 0 auto; }
+.section-head { text-align: center; margin-bottom: 80px; }
+.section-head h2 {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 300;
+  margin-top: 18px;
+  line-height: 1.1;
+}
+.section-head h2 em { font-style: italic; color: var(--gold); font-weight: 400; }
+.section-head .deck {
+  max-width: 600px;
+  margin: 22px auto 0;
+  font-size: 16px;
+  color: rgba(14, 38, 32, 0.7);
+}
+
+/* ---------- about ---------- */
+.about { background: var(--ivory); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 90px;
+  align-items: center;
+}
+.about-text h2 {
+  font-size: clamp(36px, 4.5vw, 58px);
+  font-weight: 300;
+  line-height: 1.1;
+  margin: 22px 0 28px;
+}
+.about-text h2 em { font-style: italic; color: var(--gold); }
+.about-text p { font-size: 16px; color: rgba(14, 38, 32, 0.78); margin-bottom: 18px; }
+.about-text .signature { margin-top: 38px; display: flex; align-items: center; gap: 18px; }
+.about-text .signature .line { width: 50px; height: 1px; background: var(--gold); }
+.about-text .signature em { font-family: var(--serif); font-size: 22px; font-style: italic; color: var(--ink); }
+.about-text .signature .role {
+  font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+  color: rgba(14, 38, 32, 0.5); margin-top: 2px;
+}
+.about-images { position: relative; height: 620px; }
+.about-images .a-img { position: absolute; overflow: hidden; box-shadow: var(--shadow); }
+.about-images .a-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.about-images .a-img:hover img { transform: scale(1.06); }
+.a-img-1 { top: 0; left: 0; width: 68%; height: 64%; }
+.a-img-2 { bottom: 0; right: 0; width: 56%; height: 50%; border: 8px solid var(--ivory); }
+.a-img-frame { position: absolute; top: 30px; left: 30px; width: 68%; height: 64%; border: 1px solid var(--gold); z-index: -1; }
+
+/* ---------- stats strip ---------- */
+.stats { background: var(--ink); color: var(--ivory); padding: 70px 48px; }
+.stats-grid {
+  max-width: 1280px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 40px; text-align: center;
+}
+.stat { position: relative; }
+.stat:not(:last-child)::after {
+  content: ""; position: absolute;
+  right: -20px; top: 20%; bottom: 20%;
+  width: 1px; background: rgba(221, 193, 135, 0.3);
+}
+.stat .num { font-family: var(--serif); font-size: 56px; font-weight: 300; color: var(--gold-2); line-height: 1; }
+.stat .lbl { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; margin-top: 12px; color: rgba(245, 240, 230, 0.7); }
+
+/* ---------- gallery ---------- */
+.gallery { background: var(--ivory-2); }
+.masonry {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 200px;
+  gap: 16px;
+}
+.tile { overflow: hidden; position: relative; cursor: pointer; background: var(--ink); }
+.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease), opacity .6s var(--ease); }
+.tile::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(14,38,32,.6) 100%);
+  opacity: 0; transition: opacity .4s var(--ease);
+}
+.tile:hover img { transform: scale(1.08); }
+.tile:hover::after { opacity: 1; }
+.tile .caption {
+  position: absolute; bottom: 18px; left: 22px;
+  color: var(--ivory); font-family: var(--serif); font-style: italic; font-size: 20px;
+  z-index: 2; opacity: 0; transform: translateY(8px); transition: all .4s var(--ease);
+}
+.tile:hover .caption { opacity: 1; transform: translateY(0); }
+.tile.large { grid-column: span 2; grid-row: span 2; }
+.tile.tall  { grid-row: span 2; }
+.tile.wide  { grid-column: span 2; }
+
+/* ---------- amenities ---------- */
+.amenities { background: var(--ivory); }
+.amen-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+}
+.amen {
+  padding: 50px 30px; text-align: center;
+  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  transition: background .4s var(--ease);
+}
+.amen:hover { background: rgba(191, 154, 85, 0.06); }
+.amen .icon { width: 56px; height: 56px; margin: 0 auto 22px; color: var(--gold); }
+.amen .icon svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 1.2; }
+.amen h4 { font-size: 22px; font-weight: 400; margin-bottom: 8px; }
+.amen p { font-size: 13px; color: rgba(14, 38, 32, 0.6); line-height: 1.5; }
+
+/* ---------- stays ---------- */
+.rooms { background: var(--ink); color: var(--ivory); }
+.rooms .section-head h2 { color: var(--ivory); }
+.rooms .section-head h2 em { color: var(--gold-2); }
+.rooms .section-head .deck { color: rgba(245, 240, 230, 0.65); }
+.rooms .section-head .eyebrow { color: var(--gold-2); }
+.rooms .section-head .eyebrow::before { background: var(--gold-2); }
+.room-stack { display: grid; gap: 80px; }
+.room { display: grid; grid-template-columns: 1.15fr 1fr; gap: 70px; align-items: center; }
+.room.flip { grid-template-columns: 1fr 1.15fr; }
+.room.flip .room-media { order: 2; }
+.room.flip .room-info  { order: 1; }
+.room-media { position: relative; height: 540px; overflow: hidden; box-shadow: var(--shadow); }
+.room-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.room-media:hover img { transform: scale(1.05); }
+.room-media .tag {
+  position: absolute; top: 24px; left: 24px;
+  background: var(--gold); color: var(--ink);
+  font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+  padding: 8px 16px; font-weight: 600;
+}
+.room-info .eyebrow { color: var(--gold-2); }
+.room-info .eyebrow::before { background: var(--gold-2); }
+.room-info h3 { font-size: clamp(34px, 4vw, 50px); font-weight: 300; color: var(--ivory); margin: 20px 0 22px; line-height: 1.1; }
+.room-info h3 em { font-style: italic; color: var(--gold-2); }
+.room-info p { font-size: 16px; color: rgba(245, 240, 230, 0.72); margin-bottom: 30px; }
+.room-specs {
+  display: flex; gap: 36px; padding: 26px 0;
+  border-top: 1px solid rgba(221, 193, 135, 0.25);
+  border-bottom: 1px solid rgba(221, 193, 135, 0.25);
+  margin-bottom: 30px; flex-wrap: wrap;
+}
+.spec { display: flex; flex-direction: column; }
+.spec .v { font-family: var(--serif); font-size: 30px; color: var(--gold-2); line-height: 1; }
+.spec .l { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(245, 240, 230, 0.55); margin-top: 8px; }
+.room-info .btn { margin-top: 8px; }
+
+/* ---------- quote band ---------- */
+.quote-band {
+  padding: 0; position: relative; height: 480px;
+  background: url('images/evening-lights.jpg') center/cover fixed no-repeat;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; color: var(--ivory); overflow: hidden;
+}
+.quote-band::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(14,38,32,.68), rgba(14,38,32,.80));
+}
+.quote-band-inner { position: relative; z-index: 2; max-width: 800px; padding: 0 32px; }
+.quote-band .stars { color: var(--gold-2); letter-spacing: 0.3em; font-size: 18px; margin-bottom: 18px; }
+.quote-band blockquote {
+  font-family: var(--serif); font-style: italic;
+  font-size: clamp(24px, 3vw, 38px); font-weight: 300; line-height: 1.35; margin-bottom: 24px;
+}
+.quote-band cite { font-style: normal; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-2); }
+
+/* ---------- location ---------- */
+.location { background: var(--ivory); }
+.loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: stretch; }
+.loc-info { padding: 20px 0; }
+.loc-info h2 { font-size: clamp(34px, 4vw, 52px); font-weight: 300; margin: 18px 0 26px; line-height: 1.1; }
+.loc-info h2 em { font-style: italic; color: var(--gold); }
+.loc-info p { font-size: 16px; color: rgba(14, 38, 32, 0.72); margin-bottom: 18px; }
+.address-block { margin: 32px 0; padding: 26px 28px; background: var(--ivory-2); border-left: 2px solid var(--gold); }
+.address-block .lbl { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.address-block .addr { font-family: var(--serif); font-size: 19px; color: var(--ink); line-height: 1.5; }
+.nearby { list-style: none; margin-top: 24px; }
+.nearby li { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.nearby li span:first-child { color: var(--ink); }
+.nearby li span:last-child { font-family: var(--serif); color: var(--gold); font-style: italic; font-size: 16px; }
+.loc-map { position: relative; min-height: 520px; overflow: hidden; box-shadow: var(--shadow); }
+.loc-map img { width: 100%; height: 100%; object-fit: cover; }
+.loc-map .map-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(14,38,32,.7));
+  display: flex; align-items: flex-end; padding: 38px;
+}
+.loc-map .map-overlay a {
+  background: var(--gold); color: var(--ink);
+  padding: 14px 28px; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 500;
+  transition: all .35s var(--ease);
+}
+.loc-map .map-overlay a:hover { background: var(--ivory); transform: translateY(-2px); }
+
+/* ---------- contact ---------- */
+.contact { background: var(--ink-2); color: var(--ivory); position: relative; overflow: hidden; }
+.contact::before {
+  content: ""; position: absolute;
+  top: -200px; right: -200px; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(221, 193, 135, 0.08) 0%, transparent 70%); border-radius: 50%;
+}
+.contact .section-head h2 { color: var(--ivory); }
+.contact .section-head h2 em { color: var(--gold-2); }
+.contact .section-head .deck { color: rgba(245, 240, 230, 0.65); }
+.contact .section-head .eyebrow { color: var(--gold-2); }
+.contact .section-head .eyebrow::before { background: var(--gold-2); }
+.call-card {
+  max-width: 680px; margin: 0 auto; position: relative; z-index: 1;
+  border: 1px solid rgba(221, 193, 135, 0.3);
+  background: linear-gradient(180deg, rgba(221, 193, 135, 0.05), rgba(221, 193, 135, 0.01));
+  text-align: center; padding: 60px 50px; box-shadow: 0 30px 80px -30px rgba(0,0,0,0.5);
+}
+.call-card::before, .call-card::after { content: ""; position: absolute; width: 40px; height: 40px; border: 1px solid var(--gold-2); }
+.call-card::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+.call-card::after  { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+.call-icon {
+  width: 64px; height: 64px; margin: 0 auto 26px; border-radius: 50%;
+  background: rgba(221, 193, 135, 0.1); border: 1px solid var(--gold-2); color: var(--gold-2);
+  display: grid; place-items: center;
+}
+.call-icon svg { width: 28px; height: 28px; }
+.call-eyebrow { display: inline-block; font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold-2); font-weight: 500; margin-bottom: 18px; }
+.call-number a { font-family: var(--serif); font-size: clamp(36px, 6vw, 60px); font-weight: 400; color: var(--ivory); letter-spacing: 0.02em; line-height: 1; display: inline-block; transition: color .35s var(--ease); }
+.call-number a:hover { color: var(--gold-2); }
+.call-deck { font-size: 13px; letter-spacing: 0.08em; color: rgba(245, 240, 230, 0.6); margin: 22px 0 36px; font-family: var(--sans); }
+.call-btn { font-size: 12px !important; letter-spacing: 0.32em !important; padding: 18px 42px !important; }
+.call-divider { display: flex; align-items: center; gap: 18px; margin: 44px 0 24px; color: rgba(245, 240, 230, 0.4); }
+.call-divider::before, .call-divider::after { content: ""; flex: 1; height: 1px; background: rgba(221, 193, 135, 0.2); }
+.call-divider span { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; }
+.call-address { font-family: var(--serif); font-style: italic; font-size: 17px; color: rgba(245, 240, 230, 0.85); line-height: 1.6; }
+
+/* ---------- footer ---------- */
+.foot { background: var(--ink); color: rgba(245, 240, 230, 0.65); padding: 70px 48px 30px; border-top: 1px solid rgba(221, 193, 135, 0.15); }
+.foot-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 50px; }
+.foot-brand { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+.foot-brand .foot-crest { width: 60px; height: 60px; flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.4)); }
+.foot-brand .foot-crest svg { width: 100%; height: 100%; }
+.foot-brand .foot-crest .pl { stroke: var(--gold-2); }
+.foot-brand-text { font-family: var(--serif); font-size: 26px; letter-spacing: 0.12em; color: var(--ivory); line-height: 1; text-transform: uppercase; }
+.foot-brand-text small { display: block; font-size: 10px; letter-spacing: 0.32em; color: var(--gold-2); margin-top: 8px; font-family: var(--sans); font-weight: 500; }
+.foot-phone { font-family: var(--serif); font-size: 18px !important; color: var(--gold-2) !important; font-style: italic; letter-spacing: 0.01em !important; margin-bottom: 14px !important; }
+.foot-phone:hover { color: var(--ivory) !important; }
+.foot-col h5 { font-family: var(--sans); font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 22px; font-weight: 500; }
+.foot-col a, .foot-col p { display: block; font-size: 14px; margin-bottom: 10px; transition: color .3s var(--ease); }
+.foot-col a:hover { color: var(--gold-2); }
+.foot-bottom { max-width: 1280px; margin: 0 auto; padding-top: 28px; border-top: 1px solid rgba(221, 193, 135, 0.15); display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.1em; color: rgba(245, 240, 230, 0.4); }
+
+/* ---------- lightbox ---------- */
+.lightbox { position: fixed; inset: 0; background: rgba(14, 38, 32, 0.96); z-index: 200; display: none; align-items: center; justify-content: center; padding: 60px; }
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 90vw; max-height: 85vh; object-fit: contain; box-shadow: var(--shadow); }
+.lightbox .close { position: absolute; top: 28px; right: 36px; background: transparent; border: 1px solid var(--gold-2); color: var(--gold-2); width: 44px; height: 44px; font-size: 20px; cursor: pointer; transition: all .3s var(--ease); }
+.lightbox .close:hover { background: var(--gold); color: var(--ink); }
+
+/* ---------- reveal animations ---------- */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .menu { gap: 26px; }
+  .nav-phone { display: none; }
+  .hero-badge { display: none; }
+}
+@media (max-width: 980px) {
+  section { padding: 90px 28px; }
+  .nav { padding: 18px 24px; }
+  .nav.scrolled { padding: 12px 24px; }
+  .brand-sub { display: none; }
+  .brand-name { font-size: 17px; letter-spacing: 0.16em; }
+  .brand .crest { width: 42px; height: 42px; }
+  .brand { gap: 12px; }
+  .menu { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--ink); flex-direction: column; justify-content: center; gap: 30px; padding: 80px 24px; }
+  .menu.open { display: flex; }
+  .menu.open .nav-phone { display: block; }
+  .menu a { color: var(--ivory) !important; font-size: 16px; }
+  .menu-toggle { display: block; z-index: 110; }
+  .about-grid, .loc-grid, .room, .room.flip { grid-template-columns: 1fr !important; gap: 40px; }
+  .room.flip .room-media { order: 1; }
+  .room.flip .room-info { order: 2; }
+  .about-images { height: 480px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 50px 20px; }
+  .stat:nth-child(2n)::after { display: none; }
+  .masonry { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; }
+  .tile.large, .tile.wide { grid-column: span 2; }
+  .tile.tall { grid-row: span 1; }
+  .amen-grid { grid-template-columns: repeat(2, 1fr); }
+  .call-card { padding: 50px 28px; }
+  .foot-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .foot-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  .quote-band { background-attachment: scroll; }
+}
+@media (max-width: 540px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .stat::after { display: none !important; }
+  .masonry { grid-template-columns: 1fr; }
+  .tile.large, .tile.wide { grid-column: span 1; }
+  .amen-grid { grid-template-columns: 1fr; }
+  .foot-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 46px; }
+  .hero-buttons { flex-direction: column; align-items: center; }
+  .hero-buttons .btn { width: 80%; justify-content: center; }
+  .call-card { padding: 40px 22px; }
+  .call-card::before, .call-card::after { width: 28px; height: 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<nav class="nav" id="nav">
+  <a href="#top" class="brand">
+    <span class="crest" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none">
+        <g class="pl" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M24 30c0-7 0-11 0-17M24 30c-5-3-9-6-12-12 7 0 11 3 12 7M24 30c5-3 9-6 12-12-7 0-11 3-12 7"/>
+          <path d="M24 30c-3-1-6-3-8-7 4 .3 7 2 8 4M24 30c3-1 6-3 8-7-4 .3-7 2-8 4"/>
+          <path d="M13 33c4 4 18 4 22 0" />
+        </g>
+      </svg>
+    </span>
+    <span class="brand-text">
+      <span class="brand-name">Aura Bliss</span>
+      <span class="brand-sub">Resort · Auroville</span>
+    </span>
+  </a>
+  <ul class="menu" id="menu">
+    <li><a href="#about">The Resort</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#amenities">Amenities</a></li>
+    <li><a href="#stays">Stays</a></li>
+    <li><a href="#location">Location</a></li>
+    <li class="nav-phone"><a href="tel:+919940502468" aria-label="Call us">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:8px">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      +91 99405 02468
+    </a></li>
+    <li><a href="#contact" class="cta">Enquire</a></li>
+  </ul>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+</nav>
+
+<!-- ========== HERO ========== -->
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <span class="eyebrow">Auroville · Pondicherry</span>
+    <h1>Aura <em>Bliss</em></h1>
+    <p class="lead">A garden resort wrapped in green — where a sunlit pool, swaying palms and a quiet zen garden invite you to slow down and simply breathe.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn">Reserve Your Stay</a>
+      <a href="#gallery" class="btn ghost">Explore the Resort</a>
+    </div>
+  </div>
+  <div class="hero-badge">★ 4.8 · 108 Reviews</div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <span class="line"></span>
+  </div>
+</header>
+
+<!-- ========== ABOUT ========== -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="eyebrow">Our Story</span>
+        <h2>A green escape on the <em>edge of Auroville</em>.</h2>
+        <p>Aura Bliss is a tranquil resort set among lawns and tall trees along Auroville Road, just outside Pondicherry. Here, the day is measured in birdsong and the gentle ripple of the pool — a world away from the rush, yet minutes from Auroville's celebrated Matrimandir and the Bay of Bengal.</p>
+        <p>Mornings open with a complimentary breakfast served in the open air. Afternoons drift by the poolside or beneath the pergola of the zen garden. Evenings glow with warm string lights and the soft crackle of the garden fire pit — an unhurried rhythm that guests return to again and again.</p>
+        <div class="signature">
+          <span class="line"></span>
+          <div>
+            <em>The Aura Bliss Team</em>
+            <div class="role">Hosts · Rated 4.8 ★ by 108 guests</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-images reveal">
+        <div class="a-img-frame"></div>
+        <div class="a-img a-img-1"><img src="images/villa-dusk.jpg" alt="Aura Bliss resort at dusk" loading="lazy"></div>
+        <div class="a-img a-img-2"><img src="images/exterior-garden.jpg" alt="Aura Bliss gardens and stone pathways" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== STATS ========== -->
+<section class="stats" style="padding: 70px 48px;">
+  <div class="stats-grid">
+    <div class="stat reveal"><div class="num">4.8</div><div class="lbl">Guest Rating</div></div>
+    <div class="stat reveal"><div class="num">108+</div><div class="lbl">Glowing Reviews</div></div>
+    <div class="stat reveal"><div class="num">1</div><div class="lbl">Outdoor Pool</div></div>
+    <div class="stat reveal"><div class="num">100%</div><div class="lbl">Garden Views</div></div>
+  </div>
+</section>
+
+<!-- ========== GALLERY ========== -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Moments &amp; Spaces</span>
+      <h2>A portrait of <em>Aura Bliss</em></h2>
+      <p class="deck">From the sunlit pool to the lantern-lit garden at dusk, every corner of the resort is shaped by the slow, green calm of Auroville.</p>
+    </div>
+    <div class="masonry reveal">
+      <div class="tile large" data-img="images/hero-pool.jpg">
+        <img src="images/hero-pool.jpg" alt="Outdoor swimming pool surrounded by gardens" loading="lazy">
+        <span class="caption">The garden pool</span>
+      </div>
+      <div class="tile" data-img="images/villa-dusk.jpg">
+        <img src="images/villa-dusk.jpg" alt="Resort building at dusk" loading="lazy">
+        <span class="caption">Evening glow</span>
+      </div>
+      <div class="tile" data-img="images/zen-lounge.jpg">
+        <img src="images/zen-lounge.jpg" alt="Zen garden lounge with carved relief" loading="lazy">
+        <span class="caption">The zen corner</span>
+      </div>
+      <div class="tile tall" data-img="images/pool-deck.jpg">
+        <img src="images/pool-deck.jpg" alt="Poolside pergola and deck" loading="lazy">
+        <span class="caption">Poolside pergola</span>
+      </div>
+      <div class="tile" data-img="images/exterior-garden.jpg">
+        <img src="images/exterior-garden.jpg" alt="Garden lawns and stone path" loading="lazy">
+        <span class="caption">Lawns &amp; pathways</span>
+      </div>
+      <div class="tile" data-img="images/bathroom.jpg">
+        <img src="images/bathroom.jpg" alt="Modern en-suite bathroom" loading="lazy">
+        <span class="caption">Modern comforts</span>
+      </div>
+      <div class="tile wide" data-img="images/evening-lights.jpg">
+        <img src="images/evening-lights.jpg" alt="Garden with string lights in the evening" loading="lazy">
+        <span class="caption">Lantern-lit evenings</span>
+      </div>
+      <div class="tile" data-img="images/garden-firepit.jpg">
+        <img src="images/garden-firepit.jpg" alt="Garden fire pit feature" loading="lazy">
+        <span class="caption">The garden fire pit</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== AMENITIES ========== -->
+<section class="amenities" id="amenities">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Thoughtful Comforts</span>
+      <h2>Everything for an <em>easy stay</em></h2>
+      <p class="deck">Quietly considered amenities, so the only decision left is whether to take your morning by the pool or under the trees.</p>
+    </div>
+    <div class="amen-grid reveal">
+      <div class="amen">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M2 16c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 20c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M12 12V3M8 6l4-3 4 3"/></svg></div>
+        <h4>Outdoor Pool</h4>
+        <p>A sunlit swimming pool set within the gardens.</p>
+      </div>
+      <div class="amen">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg></div>
+        <h4>Free Breakfast</h4>
+        <p>A complimentary breakfast to start each morning.</p>
+      </div>
+      <div class="amen">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg></div>
+        <h4>Free Wi-Fi</h4>
+        <p>Stay connected throughout the resort, at no extra cost.</p>
+      </div>
+      <div class="amen">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 0-4 4v6a4 4 0 0 0 8 0V6a4 4 0 0 0-4-4z"/><path d="M5 14a7 7 0 0 0 14 0M12 21v-3"/></svg></div>
+        <h4>Air-Conditioned</h4>
+        <p>Climate-controlled comfort in every room.</p>
+      </div>
+      <div class="amen">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21V12h6v9"/></svg></div>
+        <h4>Free Parking</h4>
+        <p>Ample, secure on-site parking for all guests.</p>
+      </div>
+      <div class="amen">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 22c0-6 0-9 5-13M12 22c0-6 0-9-5-13M12 22V8"/><path d="M7 9a3 3 0 0 1-3-3 3 3 0 0 1 3 3zM17 9a3 3 0 0 0 3-3 3 3 0 0 0-3 3z"/></svg></div>
+        <h4>Lush Gardens</h4>
+        <p>Sprawling lawns, tall trees and quiet corners to wander.</p>
+      </div>
+      <div class="amen">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3c-1.5 3-4 4.5-4 8a4 4 0 0 0 8 0c0-3.5-2.5-5-4-8z"/><path d="M6 21h12"/></svg></div>
+        <h4>Zen Garden</h4>
+        <p>A serene pergola corner for quiet reflection.</p>
+      </div>
+      <div class="amen">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12z"/><circle cx="12" cy="10" r="2"/></svg></div>
+        <h4>Accessible</h4>
+        <p>Step-free access for a comfortable, easy stay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== QUOTE BAND ========== -->
+<section class="quote-band">
+  <div class="quote-band-inner">
+    <div class="stars">★ ★ ★ ★ ★</div>
+    <blockquote>The pool, the gardens, the calm of the evenings — a little pocket of bliss just outside Auroville.</blockquote>
+    <cite>Rated 4.8 ★ · 108 guest reviews on Google</cite>
+  </div>
+</section>
+
+<!-- ========== STAYS ========== -->
+<section class="rooms" id="stays">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Where You'll Rest</span>
+      <h2>Your <em>garden retreat</em></h2>
+      <p class="deck">Air-conditioned comfort opening onto green — choose the space that suits your stay, each framed by the resort's gardens and pool.</p>
+    </div>
+    <div class="room-stack">
+
+      <div class="room reveal">
+        <div class="room-media">
+          <span class="tag">Most Loved</span>
+          <img src="images/villa-dusk.jpg" alt="Garden-view room exterior at Aura Bliss">
+        </div>
+        <div class="room-info">
+          <span class="eyebrow">The Stay</span>
+          <h3>Garden-View <em>Rooms</em></h3>
+          <p>Spacious, air-conditioned rooms that open toward the lawns and pool. Restful interiors, modern en-suite bathrooms and the quiet of the gardens just beyond your window — ideal for couples and families alike.</p>
+          <div class="room-specs">
+            <div class="spec"><span class="v">A/C</span><span class="l">Climate Control</span></div>
+            <div class="spec"><span class="v">Free</span><span class="l">Breakfast</span></div>
+            <div class="spec"><span class="v">Wi-Fi</span><span class="l">Throughout</span></div>
+            <div class="spec"><span class="v">★ 4.8</span><span class="l">Rated</span></div>
+          </div>
+          <a href="#contact" class="btn">Enquire About This Stay</a>
+        </div>
+      </div>
+
+      <div class="room flip reveal">
+        <div class="room-media">
+          <span class="tag">Poolside</span>
+          <img src="images/pool-deck.jpg" alt="Poolside pergola and deck at Aura Bliss">
+        </div>
+        <div class="room-info">
+          <span class="eyebrow">The Setting</span>
+          <h3>Pool &amp; <em>Zen Garden</em></h3>
+          <p>At the heart of the resort, a sunlit outdoor pool is wrapped by a wooden-deck pergola and a tranquil zen corner. Spend slow afternoons in the water and golden evenings under string lights beside the garden fire pit.</p>
+          <div class="room-specs">
+            <div class="spec"><span class="v">Pool</span><span class="l">Outdoor</span></div>
+            <div class="spec"><span class="v">Deck</span><span class="l">Pergola</span></div>
+            <div class="spec"><span class="v">Fire</span><span class="l">Garden Pit</span></div>
+            <div class="spec"><span class="v">12pm</span><span class="l">Check-in</span></div>
+          </div>
+          <a href="#contact" class="btn">Enquire About This Stay</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== LOCATION ========== -->
+<section class="location" id="location">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Where You'll Be</span>
+      <h2>Auroville, Pondicherry — <em>at your doorstep</em></h2>
+    </div>
+    <div class="loc-grid reveal">
+      <div class="loc-info">
+        <p>Aura Bliss sits along Auroville Road in Bommayapalayam, on the leafy fringe of the Auroville township. You're close enough to wander into its cafés, the Visitor Centre and the Matrimandir, yet far enough to fall asleep to crickets rather than traffic. Auroville's beaches and Pondicherry's French Quarter are both a short drive away.</p>
+        <div class="address-block">
+          <div class="lbl">The Address</div>
+          <div class="addr">Aura Bliss, Auroville Road,<br>Bommayapalayam, Auroville,<br>Puducherry · Tamil Nadu 605101</div>
+        </div>
+        <ul class="nearby">
+          <li><span>Auroville Visitor Centre</span><span>~3 km</span></li>
+          <li><span>Matrimandir</span><span>~5 km</span></li>
+          <li><span>Auroville Beach</span><span>~4 km</span></li>
+          <li><span>Pondicherry French Quarter</span><span>~12 km</span></li>
+          <li><span>Chennai Airport</span><span>~150 km</span></li>
+        </ul>
+      </div>
+      <div class="loc-map">
+        <img src="images/exterior-garden.jpg" alt="Aura Bliss resort grounds">
+        <div class="map-overlay">
+          <a href="https://maps.app.goo.gl/B54XaywWby8hfTRt9" target="_blank" rel="noopener">Open in Google Maps →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Reserve Your Stay</span>
+      <h2>Begin your <em>retreat</em></h2>
+      <p class="deck">Speak directly with the resort — our team will walk you through availability, tariffs and any special requests for your visit.</p>
+    </div>
+    <div class="call-card reveal">
+      <div class="call-card-inner">
+        <div class="call-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <span class="call-eyebrow">Speak with the resort</span>
+        <div class="call-number">
+          <a href="tel:+919940502468">+91 99405 02468</a>
+        </div>
+        <p class="call-deck">Check-in 12:00 PM · Check-out 10:00 AM · Free breakfast &amp; parking</p>
+        <a href="tel:+919940502468" class="btn call-btn">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-right:2px">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          Call to Enquire
+        </a>
+        <div class="call-divider"><span>or visit us</span></div>
+        <div class="call-address">
+          Aura Bliss, Auroville Road, Bommayapalayam,<br>
+          Auroville, Puducherry · Tamil Nadu 605101
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-col">
+      <div class="foot-brand">
+        <span class="foot-crest" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <g class="pl" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 30c0-7 0-11 0-17M24 30c-5-3-9-6-12-12 7 0 11 3 12 7M24 30c5-3 9-6 12-12-7 0-11 3-12 7"/>
+              <path d="M24 30c-3-1-6-3-8-7 4 .3 7 2 8 4M24 30c3-1 6-3 8-7-4 .3-7 2-8 4"/>
+              <path d="M13 33c4 4 18 4 22 0" />
+            </g>
+          </svg>
+        </span>
+        <span class="foot-brand-text">Aura Bliss<small>Resort · Auroville</small></span>
+      </div>
+      <p style="max-width: 360px;">A serene garden resort on Auroville Road, Pondicherry — with a sunlit pool, lush lawns and the unhurried calm of the countryside.</p>
+    </div>
+    <div class="foot-col">
+      <h5>Visit</h5>
+      <a href="#about">The Resort</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#stays">Stays</a>
+      <a href="#location">Location</a>
+    </div>
+    <div class="foot-col">
+      <h5>Reach Us</h5>
+      <a href="tel:+919940502468" class="foot-phone">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        +91 99405 02468
+      </a>
+      <a href="https://maps.app.goo.gl/B54XaywWby8hfTRt9" target="_blank" rel="noopener">Find on Map</a>
+      <p>Auroville, Puducherry 605101</p>
+    </div>
+    <div class="foot-col">
+      <h5>Hours</h5>
+      <p>Check-in &middot; 12:00 PM</p>
+      <p>Check-out &middot; 10:00 AM</p>
+      <p>Front desk &middot; Daily</p>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div>© 2026 Aura Bliss Resort. All rights reserved.</div>
+    <div>Crafted with care · A garden resort in Auroville, Pondicherry</div>
+  </div>
+</footer>
+
+<!-- ========== LIGHTBOX ========== -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="close" onclick="closeLightbox(event, true)" aria-label="Close">×</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+// ----- nav scroll state -----
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+// ----- mobile menu -----
+const toggle = document.getElementById('menuToggle');
+const menu   = document.getElementById('menu');
+toggle.addEventListener('click', () => menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+// ----- reveal on scroll -----
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+// ----- lightbox -----
+const lightbox = document.getElementById('lightbox');
+const lbImg    = document.getElementById('lightboxImg');
+document.querySelectorAll('.tile').forEach(t => {
+  t.addEventListener('click', () => { lbImg.src = t.dataset.img; lightbox.classList.add('open'); });
+});
+function closeLightbox(e, force) {
+  if (force || e.target === lightbox) { lightbox.classList.remove('open'); }
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+</script>
+
+</body>
+</html>
